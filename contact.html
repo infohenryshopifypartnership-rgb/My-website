@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LumeInteriors – Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --cream: #f8f5f0;
+      --sand: #e8dfd3;
+      --clay: #b07d5b;
+      --muted: #7a6f66;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 5%;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--clay); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover, nav ul a.active { color: var(--clay); }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--ink);
+      color: var(--white);
+      padding: 6rem 8%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .page-hero p {
+      color: #bbb;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* CONTACT LAYOUT */
+    .contact-section {
+      padding: 7rem 8%;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* INFO SIDE */
+    .contact-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--sand);
+      margin: 2.5rem 0;
+    }
+
+    .hours-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    /* FORM SIDE */
+    .contact-form-wrapper {
+      background: var(--white);
+      padding: 3rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.5px solid var(--sand);
+      background: var(--cream);
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--clay);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--clay);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .btn-submit:hover { background: #9a6a48; }
+
+    /* MAP PLACEHOLDER */
+    .map-section {
+      background: var(--sand);
+      padding: 0;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .map-placeholder {
+      color: var(--muted);
+    }
+
+    .map-placeholder p {
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #aaa;
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--clay); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrapper { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Lume<span>Interiors</span></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <p class="eyebrow">Get in Touch</p>
+      <h1>Let's talk about your space</h1>
+      <p>Tell us what you're imagining and we'll tell you what's possible.</p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+      <!-- INFO -->
+      <aside class="contact-info">
+        <h2>We'd love to hear from you</h2>
+        <p>Whether you have a full brief or just an idea, reach out — we're always happy to talk design.</p>
+
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Studio Address</div>
+            <div class="info-value">14 Adeola Odeku Street,<br>Victoria Island, Lagos, Nigeria</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+234 801 234 5678</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">✉️</span>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">hello@lumeinteriors.com</div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="hours-title">Studio Hours</div>
+        <div class="hours-row"><span>Monday – Friday</span><span>9am – 6pm</span></div>
+        <div class="hours-row"><span>Saturday</span><span>10am – 3pm</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+      </aside>
+
+      <!-- FORM -->
+      <div class="contact-form-wrapper">
+        <h2 class="form-title">Send us a message</h2>
+        <p class="form-subtitle">We reply within one business day.</p>
+
+        <form action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="first_name" placeholder="Adaeze" required />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="last_name" placeholder="Okafor" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" />
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service You're Interested In</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option value="residential">Residential Design</option>
+              <option value="commercial">Commercial Spaces</option>
+              <option value="styling">Styling & Staging</option>
+              <option value="consultation">General Consultation</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" name="message" placeholder="Describe your space, what you're hoping to change, your timeline, and any other details that might help us..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- MAP PLACEHOLDER -->
+    <div class="map-section">
+      <div class="map-placeholder">
+        <div style="font-size:2.5rem;">📍</div>
+        <p>14 Adeola Odeku Street, Victoria Island, Lagos</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 LumeInteriors. Designed with intention. | <a href="mailto:hello@lumeinteriors.com">hello@lumeinteriors.com</a></p>
+  </footer>
+
+</body>
+</html>
